@@ -1,0 +1,44 @@
+name: CI Demo
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create CI/CD expl page
+        run: |
+          echo "<!DOCTYPE html>" > index.html
+          echo "<html lang='en'>" >> index.html
+          echo "<head>" >> index.html
+          echo "<meta charset='UTF-8'>" >> index.html
+          echo "<title>CI/CD expl Sheet</title>" >> index.html
+
+          echo "<style>" >> index.html
+          echo "body { font-family: Arial; margin: 0; background: linear-gradient(135deg, #6a0dad, #00bfff); color: white; }" >> index.html
+          echo "header { padding: 40px; text-align: center; font-size: 32px; color: gold; }" >> index.html
+          echo ".container { padding: 30px; }" >> index.html
+          echo ".card { background: rgba(255,255,255,0.1); padding: 20px; margin: 20px 0; border-radius: 12px; }" >> index.html
+          echo "h2 { color: gold; }" >> index.html
+          echo "</style>" >> index.html
+
+          echo "</head><body>" >> index.html
+
+          echo "<header>CI/CD expl Sheet</header>" >> index.html
+          echo "<div class='container'>" >> index.html
+
+          echo "<div class='card'><h2>What is CI?</h2><p>Continuous Integration is a practice where developers frequently merge code into a shared repository. Each change triggers automated builds and tests.</p></div>" >> index.html
+
+          echo "<div class='card'><h2>What is CD?</h2><p>Continuous Delivery/Deployment ensures that code changes are automatically prepared or deployed to production.</p></div>" >> index.html
+
+          echo "<div class='card'><h2>Why CI/CD?</h2><ul><li>Faster development</li><li>Early bug detection</li><li>Automation of routine tasks</li></ul></div>" >> index.html
+
+          echo "<div class='card'><h2>How CI works in Git</h2><ol><li>Developer pushes code</li><li>GitHub Actions triggers workflow</li><li>Tests/build run automatically</li><li>Result is reported</li></ol></div>" >> index.html
+
+          echo "<div class='card'><h2>Fun fact</h2><p>This page was generated automatically by GitHub Actions!</p></div>" >> index.html
+
+          echo "</div></body></html>" >> index.html
+
+      - name: Show file
+        run: cat index.html
